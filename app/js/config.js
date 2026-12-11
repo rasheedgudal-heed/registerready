@@ -32,8 +32,9 @@ export const ALLOWED_UPLOAD_TYPES = ['application/pdf', 'image/jpeg', 'image/png
 export const EXPIRING_DAYS = 60;
 
 // Consumer Contracts Regulations 2013: RegisterReady is a service (reg 36), so before we provide it inside the
-// 14-day cancellation period the customer must expressly ask us to start, and acknowledge what that means for
-// cancelling (reg 36(4) and 37). The server sends the exact wording (GET /me, start_consent); this copy is only
-// a fallback and must match heedifi-api/src/consent.js. The box is never pre-ticked.
-export const START_TEXT = 'I want to start using RegisterReady now. I understand that if I cancel within 14 days I may be charged for what I have used, and that I lose my right to cancel once the service has been fully provided.';
-export const START_VERSION = 'ccr-service-2026-12-11';
+// 14-day cancellation period the customer must expressly ask us to start (reg 36(4)). We refund in full for any
+// cancellation within the 14 days, even after starting, with no charge for use, so there is nothing more to
+// acknowledge. The server sends the exact wording (GET /me, start_consent); this copy is only a fallback and
+// must match heedifi-api/src/consent.js. The box is never pre-ticked.
+export const START_TEXT = 'I want to start using RegisterReady now.';
+export const START_VERSION = 'ccr-service-2026-12-12';

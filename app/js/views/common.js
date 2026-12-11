@@ -12,7 +12,7 @@ export function startCard(onDone) {
   const text = (a.consent && a.consent.text) || START_TEXT;
   const version = (a.consent && a.consent.version) || START_VERSION;
   const box = checkbox({ label: text, name: 'start_now',
-    hint: 'We will email you a copy of this. Until you tick this box you can look around, download your data or delete your account, but not add or change anything.' });
+    hint: 'Starting now does not affect your refund: if you cancel within 14 days of your order, you get a full refund, even after you have started. We will email you a copy of this. Until you tick this box you can look around, download your data or delete your account, but not add or change anything.' });
   const err = h('p', { class: 'err', hidden: true, role: 'alert' });
   const btn = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Start using RegisterReady');
   const form = h('form', { novalidate: true }, box, err, h('div', { class: 'actions' }, btn));
@@ -35,7 +35,7 @@ export function startCard(onDone) {
   }, 'Starting…'));
   return h('section', { class: 'card start', id: 'start-now', 'aria-labelledby': 'start-h' },
     h('h2', { id: 'start-h' }, 'Start using RegisterReady'),
-    h('p', {}, 'You have 14 days from your order to cancel for a full refund. If you want to start using RegisterReady during that time, please confirm below. ',
+    h('p', {}, 'You have 14 days from your order to cancel for a full refund, even if you start using RegisterReady during that time. To start now, please confirm below. ',
       h('a', { href: TERMS_URL }, 'Terms, section 6'), '.'),
     form);
 }

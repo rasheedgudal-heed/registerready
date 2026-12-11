@@ -65,3 +65,26 @@ table.res{margin:1rem 0;font-size:.95rem}
  table.res th:first-child,table.res td:first-child{padding-left:.7rem}
 }
 .tool table.res{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Portfolio planner (/portfolio/) */
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .8rem;padding:.9rem 0;border-bottom:1px dashed var(--line-2)}
+.prow > div:first-child{grid-column:1/-1}
+.prow label{margin:.1rem 0 .3rem!important;font-size:.9rem}
+.prow .pc{max-width:6rem}
+@media(min-width:40rem){.prow{grid-template-columns:2fr 2fr 6.5rem}.prow > div:first-child{grid-column:auto}}
+.add-row{margin:1rem 0 1.2rem}
+.st{display:inline-block;font-size:.8rem;font-weight:650;border-radius:99px;padding:.15rem .55rem;border:1px solid;white-space:nowrap}
+.st-wait{color:var(--ink-2);background:var(--paper);border-color:var(--line-2)}
+.st-open{color:var(--ok);background:var(--ok-soft);border-color:#bfe0cb}
+.st-soon{color:var(--warn);background:var(--warn-soft);border-color:#f1d6a6}
+.st-closed{color:var(--muted);background:var(--paper-2);border-color:var(--line)}
+.tool .tw table.res{display:table;min-width:34rem}
+.plan-sum{margin-top:1rem;padding:1.1rem 1.2rem;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r)}
+.plan-sum p{margin:.3rem 0}
+.plan-big{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--accent-ink)}
+.plan-sum .ctas{margin-top:.8rem}
+.plan-offer{margin-top:1rem;padding:1.2rem 1.3rem;background:var(--ink);color:#d8dee5;border-radius:var(--r)}
+.plan-offer strong{color:#fff}
+.plan-offer a:not(.btn){color:#fff}
+.plan-offer .btn-primary{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--ink);box-shadow:none;margin-top:.4rem}
+.result-empty{color:var(--bad);font-weight:600;margin-top:1rem}

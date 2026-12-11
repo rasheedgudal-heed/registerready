@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RegisterReady: get your rentals ready for the new landlord register</title>
+<meta name="description" content="A simple £29/yr kit for self-managing landlords in England: keep gas, electrical and EPC evidence in one place, get your register details ready, and get reminders before your region's deadline.">
+<meta name="theme-color" content="#4338ca">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338ca'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<style>:root{--accent:#4338ca;--accent-ink:#312e81;--accent-soft:#e0e7ff}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:#1b1f24;background:#fbfaf7}
+a{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.15rem}
+header.top{border-bottom:1px solid #e6e3dc;background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.8rem;padding-bottom:.8rem}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:#1b1f24;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.mark{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.5rem;background:var(--accent);color:#fff;font-size:.95rem;font-weight:800}
+.tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);padding:.25rem .55rem;border-radius:999px;white-space:nowrap}
+.hero{padding:2.4rem 0 1.6rem}
+.eyebrow{font-size:.85rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em;margin:0 0 .6rem}
+h1{font-size:2rem;line-height:1.15;letter-spacing:-.02em;margin:0 0 1rem}
+h2{font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 .9rem}
+h3{font-size:1.08rem;margin:0 0 .35rem}
+.lede{font-size:1.15rem;color:#3a4048;margin:0 0 1.3rem}
+.ticks{list-style:none;padding:0;margin:0 0 1.5rem}
+.ticks li{padding-left:1.6rem;position:relative;margin:.35rem 0}
+.ticks li::before{content:"";position:absolute;left:.2rem;top:.55em;width:.7rem;height:.38rem;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+.ctas{display:flex;flex-direction:column;gap:.65rem}
+.btn{display:block;text-align:center;font-weight:700;text-decoration:none;border-radius:.6rem;padding:.9rem 1.2rem;font-size:1.02rem;border:2px solid var(--accent);cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn-secondary{background:#fff;color:var(--accent-ink)}
+.btn-secondary:hover{background:var(--accent-soft)}
+.fine{font-size:.85rem;color:#5a616b}
+.src{font-size:.78rem;color:#5a616b;margin:.25rem 0 0}
+.src a{color:#5a616b}
+section{padding:2rem 0;border-top:1px solid #ebe8e1}
+.notice{background:#fff;border:1px solid #e0dcd2;border-left:5px solid var(--accent);border-radius:.5rem;padding:1rem 1.1rem;margin:0 0 .5rem;font-size:.95rem}
+.notice strong{display:block;margin-bottom:.25rem}
+.facts{display:grid;gap:.8rem;margin:1rem 0 0}
+.fact{background:#fff;border:1px solid #e6e3dc;border-radius:.6rem;padding:.9rem 1rem}
+.fact b{display:block;font-size:1.35rem;line-height:1.2;color:var(--accent-ink)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;counter-reset:s}
+.steps li{background:#fff;border:1px solid #e6e3dc;border-radius:.6rem;padding:1rem 1rem 1rem 3.4rem;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:1rem;top:1rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.steps p{margin:0}
+.prices{display:grid;gap:.9rem}
+.price{background:#fff;border:1px solid #e0dcd2;border-radius:.75rem;padding:1.2rem}
+.price.feat{border:2px solid var(--accent);box-shadow:0 6px 20px -12px var(--accent)}
+.price .label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink)}
+.price .amt{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:.3rem 0 .2rem}
+.price .amt small{font-size:.95rem;font-weight:600;color:#5a616b}
+.price ul{padding-left:1.1rem;margin:.6rem 0 1rem}
+.price li{margin:.2rem 0}
+.terms{background:#f3f1ec;border-radius:.6rem;padding:1rem 1.1rem;margin-top:1rem;font-size:.9rem}
+.terms ul{margin:.4rem 0 0;padding-left:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid #e6e3dc;border-radius:.5rem;overflow:hidden}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid #eeebe4;vertical-align:top}
+th{background:#f3f1ec;font-weight:700}
+details{background:#fff;border:1px solid #e6e3dc;border-radius:.6rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700;padding:.85rem 2.4rem .85rem 1rem;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:1rem;top:.7rem;font-size:1.3rem;color:var(--accent-ink);font-weight:400}
+details[open] summary::after{content:"\2212"}
+details .a{padding:0 1rem .9rem}
+details .a p{margin:.4rem 0}
+form.wl{background:#fff;border:1px solid #e0dcd2;border-radius:.75rem;padding:1.2rem;display:grid;gap:.9rem}
+form.wl label{font-weight:700;font-size:.95rem;display:block;margin-bottom:.3rem}
+form.wl input[type=email],form.wl input[type=text],form.wl select{width:100%;font:inherit;padding:.7rem .75rem;border:1.5px solid #c9c4b8;border-radius:.5rem;background:#fff;color:#1b1f24}
+.opt{font-weight:400;color:#5a616b;font-size:.85rem}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem}
+.consent input{width:1.25rem;height:1.25rem;margin-top:.15rem;flex:none;accent-color:var(--accent)}
+.consent label{font-weight:400 !important;margin:0 !important}
+footer{border-top:1px solid #e6e3dc;background:#fff;padding:1.6rem 0 2.2rem;font-size:.85rem;color:#4a5058;margin-top:1rem}
+footer p{margin:.4rem 0}
+@media (min-width:48rem){
+ h1{font-size:2.6rem}
+ .hero{padding:3.4rem 0 2rem}
+ .ctas{flex-direction:row}
+ .ctas .btn{flex:0 1 auto}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .steps li{padding:3.4rem 1rem 1rem 1rem}
+ .steps li::before{top:1rem;left:1rem}
+ .facts{grid-template-columns:repeat(2,1fr)}
+ .prices{grid-template-columns:repeat(2,1fr)}
+ .prices.three{grid-template-columns:repeat(3,1fr)}
+ .wrap.wide{max-width:60rem}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">R</span>RegisterReady</a>
+<span class="tag">Pre-launch</span>
+</div></header>
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<p class="eyebrow">For self-managing landlords in England</p>
+<h1>Get every rental ready for the new landlord register, before your region's deadline</h1>
+<p class="lede">RegisterReady keeps your gas safety, electrical safety and EPC evidence in one place, gives you a data sheet with the details you'll need when you register, and reminds you before certificates expire.</p>
+<ul class="ticks"><li>Built for landlords who manage their own properties, with no agent and no membership needed</li><li>Reminders timed to your region's registration window</li><li>Certificate expiry reminders so evidence never quietly lapses</li><li>£29 a year for up to 3 properties</li></ul>
+<div class="ctas">
+<a class="btn btn-primary paylink" href="https://checkout.revolut.com/pay/172bc18a-3d9f-4648-85ab-7aac96df218d">Pre-order: founding price £19 for year one</a>
+<a class="btn btn-secondary" href="#waitlist">Join the free waitlist</a>
+</div>
+<p class="fine">Pre-order today, or join the free waitlist below. Full refund if we don't launch.</p>
+<div class="notice"><strong>Independent tool. Not the official register.</strong>
+RegisterReady is not the government's registration service and is not affiliated with or endorsed by GOV.UK, MHCLG or any government body. You register your properties yourself on the official service and pay the official fee there. RegisterReady is an organisational tool. It is not legal advice.</div>
+</div>
+</div>
+
+<section aria-labelledby="problem"><div class="wrap">
+<h2 id="problem">A new legal step for every private landlord in England</h2>
+<p>The Renters' Rights Act brings in a database of private rental properties. Registration opens on <strong>15 December 2026</strong> and becomes compulsory region by region, one region a month, through to November 2027. You'll need to provide evidence of gas safety, electrical safety and EPC compliance when you register.</p>
+<p class="src">Source: <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a></p>
+<table aria-label="Known registration windows"><thead><tr><th>Region</th><th>Registration window</th></tr></thead><tbody>
+<tr><td>West Midlands (first)</td><td>15 December 2026 to 14 March 2027</td></tr>
+<tr><td>Other regions</td><td>One region a month after that. Check the official schedule for your region.</td></tr>
+<tr><td>South West (last)</td><td>15 August 2027 to 14 November 2027</td></tr>
+</tbody></table>
+<p class="src">Source: <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a></p>
+<p>If you manage your own lets, nobody else is tracking this for you. Certificates sit in different inboxes and drawers, each with its own expiry date.</p>
+<div class="facts">
+<div class="fact"><b>51%</b>of direct landlords in England use no agent</div>
+<div class="fact"><b>34%</b>of landlords were aware of the property database in April 2026</div>
+<div class="fact"><b>15%</b>of landlords don't know any of their EPC ratings</div>
+<div class="fact"><b>£65</b>official fee per property per year (paid to the official service, not to us)</div>
+</div>
+<p class="src">Sources: <a href="https://www.gov.uk/government/statistics/english-private-landlord-survey-2026-main-report/english-private-landlord-survey-2026-main-report" rel="noopener">English Private Landlord Survey 2026</a> (first three figures); <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a> (fee).</p>
+</div></section>
+
+<section aria-labelledby="how"><div class="wrap wide">
+<h2 id="how">How it works</h2>
+<ol class="steps"><li><h3>Add your properties</h3><p>Enter each address and upload your gas safety certificate, electrical safety report (EICR) and EPC, or just type in the expiry dates.</p></li><li><h3>Get your data sheet</h3><p>Download a PDF that lists your property and certificate details, so you have them to hand when you fill in the official registration form yourself.</p></li><li><h3>Stay ready</h3><p>We email you before your region's registration window closes and before any certificate expires, so you can renew in good time.</p></li></ol>
+<p class="fine">We never register on your behalf and we never ask for your GOV.UK One Login details.</p>
+</div></section>
+
+<section aria-labelledby="pricing"><div class="wrap wide">
+<h2 id="pricing">Pricing</h2>
+<div class="prices">
+<div class="price feat"><div class="label">Founding member pre-order</div>
+<div class="amt">£19 <small>for your first year</small></div>
+<ul><li>Up to 3 properties</li><li>Extra properties £9 a year each</li><li>Everything in the standard plan</li><li>Standard price applies from year two, only if you choose to continue, with a reminder before renewal</li></ul>
+<a class="btn btn-primary paylink" href="https://checkout.revolut.com/pay/172bc18a-3d9f-4648-85ab-7aac96df218d">Pre-order for £19</a></div>
+<div class="price"><div class="label">Standard (after launch)</div>
+<div class="amt">£29 <small>a year</small></div>
+<ul><li>Up to 3 properties</li><li>Extra properties £9 a year each</li><li>Certificate store and expiry reminders</li><li>Registration data sheet (PDF)</li><li>Region deadline reminders</li></ul>
+<a class="btn btn-secondary" href="#waitlist">Join the waitlist</a></div>
+</div>
+<p class="fine">Prices include VAT if applicable. The official registration fee is separate and is paid to the government service.</p>
+<div class="terms"><strong>How the founding member pre-order works</strong>
+<ul><li>You pay £19 today through our secure payment page (Revolut Business).</li><li>We expect to launch by 15 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>Your founding price covers your first year. We will email you before year one ends and you choose whether to continue.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
+</div></section>
+
+<section aria-labelledby="faq"><div class="wrap">
+<h2 id="faq">Questions</h2>
+<details><summary>Is this the official landlord register?</summary><div class="a"><p>No. RegisterReady is an independent tool and is not connected to the government. You must register on the official service yourself. We help you get organised first and stay organised after.</p></div></details><details><summary>Does the £29 include the £65 registration fee?</summary><div class="a"><p>No. The official fee of £65 per property per year is paid to the government service when you register. RegisterReady's price is separate.</p><p class="src">Source: <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a></p></div></details><details><summary>Will you register my properties for me?</summary><div class="a"><p>No. We never submit registrations on your behalf and we will never ask for your GOV.UK One Login details.</p></div></details><details><summary>Is this legal advice?</summary><div class="a"><p>No. RegisterReady is an organisational tool. It doesn't tell you whether you are compliant. If you're unsure about your obligations, check official guidance or speak to a qualified adviser. Accuracy matters: giving false information on the register can lead to a fine of up to £40,000.</p><p class="src">Source: <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a></p></div></details><details><summary>When is my region's deadline?</summary><div class="a"><p>The West Midlands is first (15 December 2026 to 14 March 2027) and the South West is last (15 August to 14 November 2027), with one region a month in between. Check the official schedule for your region. Waitlist members get a reminder timed to their region.</p><p class="src">Source: <a href="https://www.propertymark.co.uk/resource/rental-property-register-rollout-begins-on-15-december-2026.html" rel="noopener">Propertymark</a></p></div></details><details><summary>What happens to my certificates?</summary><div class="a"><p>Certificates can include tenants' names and addresses, so we treat them carefully. Our privacy notice will set out where data is stored, how long we keep it and how to delete it before launch. You can type in expiry dates instead of uploading files.</p></div></details><details><summary>I use a letting agent. Is this for me?</summary><div class="a"><p>Probably not. RegisterReady is built for landlords who manage their own properties.</p></div></details>
+</div></section>
+
+<section aria-labelledby="waitlist" id="waitlist"><div class="wrap">
+<h2>Not ready to pay? Join the waitlist</h2>
+<p>We'll email you when RegisterReady opens and send you a reminder before your region's registration window closes.</p>
+<form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
+<input type="hidden" name="product" value="register-ready">
+<input type="hidden" name="source" id="wl-source" value="direct">
+<div><label for="wl-email">Email address</label>
+<input type="email" id="wl-email" name="email" autocomplete="email" required></div>
+<div><label for="wl-region">Where are your rental properties? <span class="opt">(optional)</span></label>
+<select id="wl-region" name="region"><option value="">Choose a region</option><option>West Midlands</option><option>East Midlands</option><option>North East</option><option>North West</option><option>Yorkshire and the Humber</option><option>East of England</option><option>London</option><option>South East</option><option>South West</option><option>More than one region</option></select></div>
+<div><label for="wl-props">How many properties do you let? <span class="opt">(optional)</span></label>
+<select id="wl-props" name="properties"><option value="">Choose</option><option>1</option><option>2 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
+<div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
+<label for="wl-consent">Email me about RegisterReady's launch, the founding offer and my region's registration deadline. I can unsubscribe at any time. See the <a href="privacy.html">privacy notice</a>.</label></div>
+<button class="btn btn-primary" type="submit">Join the waitlist</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap wide">
+<p>RegisterReady is an independent organisational tool. It is not legal advice and is not affiliated with, endorsed by or part of GOV.UK, MHCLG or any government body.</p>
+<p>Heedifi Ltd, registered in England and Wales, company no. 17588604. Registered office: 66 Paul Street, London, England, EC2A 4NA.</p>
+<p><a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Pre-order terms</a> &middot; Contact: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p>
+</div></footer>
+<script>
+(function(){try{
+var q=new URLSearchParams(location.search);
+var s=(q.get('utm_source')||q.get('ref')||'direct'),c=(q.get('utm_campaign')||'');
+var f=document.getElementById('wl-source');if(f){f.value=s+(c?':'+c:'');}
+}catch(e){}})();
+</script>
+<script>
+(function(){var f=document.querySelector('form.wl');if(!f)return;
+var E={email:'entry.1881469925',product:'entry.1201429447',source:'entry.1493135998',consent:'entry.478240074'},D='entry.1135233700';
+f.addEventListener('submit',function(ev){ev.preventDefault();if(!f.reportValidity())return;
+var fd=new FormData(f),o=new FormData(),det=[];
+fd.forEach(function(v,k){if(E[k])o.append(E[k],v);else if(v)det.push(k+': '+v);});
+o.append(D,det.join('; '));var b=f.querySelector('button');if(b){b.disabled=true;b.textContent='Sending…';}
+fetch(f.action,{method:'POST',mode:'no-cors',body:o}).then(function(){f.innerHTML='<p role="status"><strong>You\'re on the list.</strong> We\'ll email you before launch. You can unsubscribe at any time.</p>';})
+.catch(function(){if(b){b.disabled=false;b.textContent='Try again';}});});})();
+</script>
+</body>
+</html>

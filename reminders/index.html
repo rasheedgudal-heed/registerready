@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free gas, EICR and EPC reminder calendar for landlords</title>
+<meta name="description" content="Enter your gas safety, EICR and EPC dates and download free calendar reminders before each one expires. Nothing is stored or sent anywhere.">
+<link rel="canonical" href="https://registerready.heedifi.com/reminders/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free gas, EICR and EPC reminder calendar for landlords">
+<meta property="og:description" content="Enter your gas safety, EICR and EPC dates and download free calendar reminders before each one expires. Nothing is stored or sent anywhere.">
+<meta property="og:url" content="https://registerready.heedifi.com/reminders/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#4338ca">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338ca'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/guide.css">
+<link rel="stylesheet" href="../css/reminders.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">R</span>RegisterReady</a>
+<span class="tag">Free tool</span>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="hero">
+<p class="eyebrow">Free tool for landlords in England</p>
+<h1>Free gas safety, EICR and EPC reminder calendar</h1>
+<p class="lede">Type in when each certificate was issued. We work out when it runs out and give you a calendar file with reminders 30 days before, plus your region's register deadline. It works with Google Calendar, Outlook and Apple Calendar.</p>
+<p class="fine"><strong>Private by design:</strong> everything is worked out in your browser. Your dates are not stored or sent anywhere, and there's no sign-up.</p>
+</div>
+
+<div class="tool" id="tool">
+<label for="region">Region of your properties (for the register deadline)</label>
+<select id="region"><option value="">Skip</option></select>
+<div id="props"></div>
+<p><button type="button" class="linkbtn" id="add">+ Add another property</button></p>
+<button type="button" class="btn btn-primary" id="go">Show my expiry dates</button>
+<div id="out" aria-live="polite"></div>
+<section class="optin" id="optin" aria-labelledby="optin-h" hidden>
+<h2 id="optin-h">Email me reminders too</h2>
+<p>Optional. We'll email you before your region's register deadline and when RegisterReady opens, with the founding offer. We don't keep the certificate dates above (they stay in your browser), so add the calendar file for those.</p>
+<form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
+<input type="hidden" name="product" value="register-ready">
+<input type="hidden" name="source" id="wl-source" value="reminders-tool" data-fixed>
+<input type="hidden" name="region" id="optin-region" value="">
+<div><label for="optin-email">Email address</label>
+<input type="email" id="optin-email" name="email" autocomplete="email" required></div>
+<div class="consent"><input type="checkbox" id="optin-consent" name="consent" value="yes" required>
+<label for="optin-consent">Email me about RegisterReady's launch, the founding offer and my region's registration deadline. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
+<button class="btn btn-primary" type="submit">Email me reminders</button>
+</form>
+</section>
+</div>
+
+<section><h2>How long each certificate lasts</h2>
+<ul>
+<li><strong>Gas safety record:</strong> a check every 12 months by a Gas Safe registered engineer (Gas Safety (Installation and Use) Regulations 1998). Source: <a href="https://www.hse.gov.uk/gas/landlords/index.htm" rel="noopener">HSE</a>.</li>
+<li><strong>Electrical (EICR):</strong> at least every 5 years, or sooner if your last report says so (Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020). Source: <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-rented-sector-guidance-for-landlords-tenants-and-local-authorities" rel="noopener">GOV.UK</a>.</li>
+<li><strong>EPC:</strong> valid for 10 years. Source: <a href="https://www.gov.uk/buy-sell-your-home/energy-performance-certificates" rel="noopener">GOV.UK</a>.</li>
+</ul>
+<p class="fine">If your EICR gives a shorter interval, use the "EICR next due" box instead. This tool is a reminder aid, not legal advice. Always check the dates on your own certificates.</p>
+</section>
+
+<section><h2>Want this done for you?</h2>
+<p>RegisterReady keeps every certificate in one place, gives you a data sheet for the new landlord register and emails you before anything expires. Founding price £19 for your first year (up to 3 properties), or £49 for 7 to 10 properties. Full refund if we don't launch. Heedifi Ltd is not VAT registered; no VAT is charged.</p>
+<div class="ctas"><a class="btn btn-primary" href="/?utm_source=site&utm_medium=direct&utm_campaign=rr-reminders#pricing">See RegisterReady founding prices</a>
+<a class="btn btn-secondary" href="/deadlines/">Check your region's register deadline</a></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap wide">
+<p>RegisterReady is an independent organisational tool. It is not legal advice and is not affiliated with, endorsed by or part of GOV.UK, MHCLG or any government body.</p>
+<p>Heedifi Ltd, registered in England and Wales, company no. 17588604. Registered office: 66 Paul Street, London, England, EC2A 4NA.</p>
+<p><a href="/">RegisterReady</a> &middot; <a href="/privacy.html">Privacy notice</a> &middot; <a href="/terms.html">Pre-order terms</a> &middot; Contact: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p>
+</div></footer>
+<script defer src="../js/reminders.js"></script>
+<script defer src="../js/landing.js"></script>
+<!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_RR: replace with this site's token before deploy (see README.md). -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_RR"}'></script>
+</body>
+</html>

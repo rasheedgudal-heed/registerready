@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free gas, EICR and EPC reminder calendar for landlords</title>
@@ -74,7 +74,7 @@
 <a class="btn btn-secondary" href="/deadlines/">Check your region's register deadline</a></div>
 </section>
 <!-- Gumroad pack: hidden until the product is live; remove the hidden attribute to show. -->
-<section id="spreadsheet-pack" hidden><h2>Prefer a spreadsheet?</h2>
+<section id="spreadsheet-pack"><h2>Prefer a spreadsheet?</h2>
 <p>The Landlord Compliance Pack (£9, instant download) is an Excel and Google Sheets tracker for gas safety, EICR and EPC across all your properties. It has red, amber and green status, a 12-month renewal calendar and a deposit tracker.</p>
 <p><a class="btn btn-secondary" href="https://heedifi.gumroad.com/l/landlord-compliance-pack?utm_source=site&amp;utm_medium=direct&amp;utm_campaign=rr-reminders">Get the spreadsheet pack</a></p>
 </section>
@@ -88,6 +88,7 @@
 </div></footer>
 <script defer src="../js/reminders.js"></script>
 <script defer src="../js/landing.js"></script>
+<script defer src="../js/funnel.js" data-site="rr"></script>
 <!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_RR: replace with this site's token before deploy (see README.md). -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_RR"}'></script>
 </body>

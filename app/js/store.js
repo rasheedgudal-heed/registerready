@@ -19,7 +19,9 @@ export function access() {
   const today = todayISO();
   if (!e) return { state: 'none', limit: DEFAULT_PROPERTY_LIMIT };
   const limit = e.max_properties || DEFAULT_PROPERTY_LIMIT;
-  if (e.starts && e.starts > today) return { state: 'prelaunch', starts: e.starts, ends: e.ends, limit };
+  // Writes need the customer's express request to start now (CCR 2013); reading, export and delete do not.
+  const needsStart = !e.access_confirmed_at;
+  if (e.starts && e.starts > today) return { state: 'prelaunch', starts: e.starts, ends: e.ends, limit, needsStart, consent: e.start_consent };
   if (e.ends && e.ends < today) return { state: 'ended', ends: e.ends, limit };
-  return { state: 'active', starts: e.starts, ends: e.ends, limit };
+  return { state: 'active', starts: e.starts, ends: e.ends, limit, needsStart, consent: e.start_consent };
 }

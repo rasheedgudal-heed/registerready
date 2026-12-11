@@ -2,12 +2,12 @@ import { h, nextId, downloadBlob } from '../dom.js';
 import { api, friendlyError, ApiError } from '../api.js';
 import { pageHeading, field, selectField, checkbox, errorSummary, busy, flash, flashNext } from '../ui.js';
 import { store, access, reloadProperties } from '../store.js';
-import { accessBanner } from './common.js';
+import { accessBanner, startCard } from './common.js';
 import { addMonths, isISODate, formatDate } from '../dates.js';
 import { CERT_LABELS, CERT_ORDER, OCCUPANCY_LABELS, currentCert, isValidPostcode, normalisePostcode, maybeOutsideEngland } from '../model.js';
 import { ALLOWED_UPLOAD_TYPES, MAX_UPLOAD_BYTES, CONTACT_EMAIL } from '../config.js';
 
-const UPLOAD_NOTE = 'Uploading copies is optional: you can just type in the dates. Certificates can include your tenants’ names, so uploaded files are encrypted when we store them, are only used to show back to you, and you can delete them at any time. They are also deleted when you delete the property or your account.';
+const UPLOAD_NOTE = 'Uploading copies is optional: you can just type in the dates. Certificates can include your tenants’ names, so uploaded files are encrypted when we store them, are only used to show back to you, and you can delete them at any time. They are also deleted when you delete the property or your account. Only upload what you need: you can black out tenants’ names before uploading.';
 
 export function propertyView(root, { params, navigate }) {
   const isNew = params.id === 'new';
@@ -17,6 +17,12 @@ export function propertyView(root, { params, navigate }) {
   if (!isNew && !prop) {
     root.replaceChildren(pageHeading('Property not found'),
       h('p', {}, 'We could not find that property. It may have been deleted.'),
+      h('p', {}, h('a', { href: '#/' }, 'Back to your properties')));
+    return;
+  }
+  if (a.needsStart) {
+    root.replaceChildren(pageHeading(isNew ? 'Add a property' : prop.label || 'Property'),
+      startCard(() => propertyView(root, { params, navigate })),
       h('p', {}, h('a', { href: '#/' }, 'Back to your properties')));
     return;
   }

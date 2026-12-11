@@ -131,3 +131,5 @@ footer p{margin:.4rem 0}
 @media (prefers-reduced-motion:no-preference){.btn,nav a{transition:background-color .15s}}
 @media print{header.top nav,.demo-bar,.actions,footer{display:none}}
 .fine:empty{margin:0}
+.card.start{border-left:5px solid var(--accent)}
+.card.start .check label{font-weight:600}

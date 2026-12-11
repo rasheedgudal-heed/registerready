@@ -1,7 +1,7 @@
 import { h } from '../dom.js';
 import { pageHeading, statusBadge } from '../ui.js';
 import { store, access } from '../store.js';
-import { accessBanner } from './common.js';
+import { accessBanner, startCard } from './common.js';
 import { regionWindow } from '../regions.js';
 import { certStatus, plural } from '../dates.js';
 import { CERT_LABELS, CERT_ORDER, currentCert } from '../model.js';
@@ -61,7 +61,8 @@ export function dashboardView(root) {
     if (certStatus(c).key !== 'valid') attention++;
   }
   const atLimit = props.length >= a.limit;
-  const addBtn = atLimit ? null : h('a', { class: 'btn btn-primary', href: '#/property/new' }, 'Add a property');
+  const gate = a.needsStart ? startCard(() => dashboardView(root)) : null;
+  const addBtn = atLimit || gate ? null : h('a', { class: 'btn btn-primary', href: '#/property/new' }, 'Add a property');
 
   const list = props.length
     ? h('ul', { class: 'props' }, props.map(propertyCard))
@@ -72,6 +73,7 @@ export function dashboardView(root) {
   root.replaceChildren(
     pageHeading('Your properties'),
     accessBanner(),
+    gate,
     regionCard(),
     h('section', { 'aria-labelledby': 'props-h' },
       h('h2', { id: 'props-h' }, 'Properties and certificates'),

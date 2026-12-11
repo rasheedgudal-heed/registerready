@@ -1,5 +1,5 @@
 // In-memory mock of the API contract, used only with ?demo=1. Nothing is persisted or sent anywhere.
-import { DEMO_SCENARIO, LAUNCH_DATE } from './config.js';
+import { DEMO_SCENARIO, LAUNCH_DATE, START_TEXT, START_VERSION } from './config.js';
 import { addMonths, todayISO } from './dates.js';
 
 const today = todayISO();
@@ -16,7 +16,8 @@ const db = {
 
 function seed() {
   const starts = DEMO_SCENARIO === 'active' ? addMonths(today, -1) : LAUNCH_DATE;
-  if (DEMO_SCENARIO !== 'none') db.entitlements.push({ product: 'rr', order_id: 'demo-order', amount: 1900, starts, ends: addMonths(starts, 12), max_properties: 3 });
+  if (DEMO_SCENARIO !== 'none') db.entitlements.push({ product: 'rr', order_id: 'demo-order', amount: 1900, starts, ends: addMonths(starts, 12), max_properties: 3,
+    access_confirmed_at: null, start_consent: { version: START_VERSION, text: START_TEXT } });
   if (DEMO_SCENARIO === 'empty' || DEMO_SCENARIO === 'none') return;
   db.properties.push({
     id: 'p_1', label: 'Flat 2, Station Road', address_line1: 'Flat 2, 14 Station Road', address_line2: 'Kings Heath', town: 'Birmingham', postcode: 'B14 7SA',
@@ -68,6 +69,16 @@ export async function mockFetch(path, init) {
   if (p === '/me' && method === 'DELETE') { db.deleted = true; db.properties = []; db.files.clear(); return json(200, { ok: true }); }
   if (p === '/me/export' && method === 'GET') {
     return json(200, { exported_at: new Date().toISOString(), user: { email: db.user.email }, entitlements: db.entitlements, rr: { settings: { region: db.user.region, reminders: db.user.reminders }, properties: db.properties } });
+  }
+  if (p === '/me/start' && method === 'POST') {
+    if (!body || body.confirm !== true) return json(400, { error: 'confirmation_required' });
+    if (body.consent_version !== START_VERSION) return json(409, { code: 'consent_version_outdated', message: 'The wording has changed.' });
+    db.entitlements.forEach((e) => { if (!e.access_confirmed_at) e.access_confirmed_at = new Date().toISOString(); });
+    return json(200, { entitlements: clone(db.entitlements) });
+  }
+  // Like the real API: RegisterReady writes need the start-now request first.
+  if (p.startsWith('/rr/') && p !== '/rr/settings' && method !== 'GET' && !db.entitlements.some((e) => e.access_confirmed_at)) {
+    return json(403, { code: 'start_consent_required', message: 'Please confirm that you want to start using RegisterReady first.' });
   }
   if (p === '/rr/settings' && method === 'PUT') { Object.assign(db.user, pick(body, ['region', 'reminders'])); return json(200, { ok: true }); }
 

@@ -4,11 +4,15 @@ import { API_BASE, DEMO, PRODUCT, DEFAULT_PROPERTY_LIMIT } from './config.js';
 import { mockFetch } from './mock.js';
 import { normaliseDate } from './dates.js';
 
+// The session token lives in sessionStorage: it is gone when the tab is closed and is not shared with
+// other tabs or kept on disk the way localStorage is (security review 1, M1). Old localStorage copies
+// from earlier versions are removed.
 const KEY = DEMO ? 'rr_demo_session' : 'rr_session';
+try { localStorage.removeItem('rr_session'); localStorage.removeItem('rr_demo_session'); } catch { /* ignore */ }
 export const session = {
-  get() { try { return localStorage.getItem(KEY); } catch { return null; } },
-  set(t) { try { localStorage.setItem(KEY, t); } catch { /* storage blocked */ } },
-  clear() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } },
+  get() { try { return sessionStorage.getItem(KEY); } catch { return null; } },
+  set(t) { try { sessionStorage.setItem(KEY, t); } catch { /* storage blocked */ } },
+  clear() { try { sessionStorage.removeItem(KEY); } catch { /* ignore */ } },
 };
 
 export class ApiError extends Error {
@@ -57,6 +61,9 @@ export function friendlyError(err) {
   if (err.status === 429) return 'Too many attempts. Please wait a few minutes and try again.';
   if (err.status === 413) return 'That file is too large. The limit is 10 MB.';
   if (err.status === 415) return 'That file type is not supported. Use PDF, JPG or PNG.';
+  if (err.status === 403 && err.body && (err.body.code === 'start_consent_required' || (err.body.error && err.body.error.code === 'start_consent_required'))) {
+    return 'Before you add or change anything, tick the box on Your properties to confirm you want to start using RegisterReady now.';
+  }
   if (err.status === 402 || err.status === 403) return (err.body && err.body.message) || 'Your plan does not allow this. Email info@heedifi.com and we will help.';
   if (err.status === 404) return 'We could not find that. It may have been deleted.';
   if (err.status >= 500) return 'RegisterReady is having a problem. Please try again in a few minutes.';
@@ -96,6 +103,8 @@ function normMe(m) {
   const ents = (m.entitlements || []).map((e) => ({
     product: e.product, starts: normaliseDate(e.starts), ends: normaliseDate(e.ends),
     max_properties: Number(e.max_properties || e.properties || DEFAULT_PROPERTY_LIMIT),
+    access_confirmed_at: e.access_confirmed_at || null,
+    start_consent: e.start_consent || null,
   }));
   return {
     email: m.email || '',
@@ -113,6 +122,8 @@ export const api = {
   logout: () => request('POST', '/auth/logout').catch(() => null),
   me: async () => normMe(await request('GET', '/me')),
   deleteMe: () => request('DELETE', '/me'),
+  // Express request to start now (Consumer Contracts Regulations 2013). consentVersion is the version of the wording shown.
+  start: (consentVersion) => request('POST', '/me/start', { json: { product: PRODUCT, confirm: true, consent_version: consentVersion } }),
   exportMe: () => request('GET', '/me/export', { raw: true }).then((r) => r.blob()),
   saveSettings: (region, reminders) => request('PUT', '/rr/settings', { json: { region, reminders } }),
 

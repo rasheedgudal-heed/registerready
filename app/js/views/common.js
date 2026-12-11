@@ -1,7 +1,44 @@
 import { h } from '../dom.js';
 import { formatDate } from '../dates.js';
-import { access } from '../store.js';
-import { PREORDER_URL, CONTACT_EMAIL } from '../config.js';
+import { access, loadAll } from '../store.js';
+import { api, friendlyError } from '../api.js';
+import { checkbox, busy, flash } from '../ui.js';
+import { PREORDER_URL, CONTACT_EMAIL, TERMS_URL, START_TEXT, START_VERSION } from '../config.js';
+
+
+// Card asking the customer to start now. Shown instead of the editing controls until they have confirmed.
+export function startCard(onDone) {
+  const a = access();
+  const text = (a.consent && a.consent.text) || START_TEXT;
+  const version = (a.consent && a.consent.version) || START_VERSION;
+  const box = checkbox({ label: text, name: 'start_now',
+    hint: 'We will email you a copy of this. Until you tick this box you can look around, download your data or delete your account, but not add or change anything.' });
+  const err = h('p', { class: 'err', hidden: true, role: 'alert' });
+  const btn = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Start using RegisterReady');
+  const form = h('form', { novalidate: true }, box, err, h('div', { class: 'actions' }, btn));
+  form.addEventListener('submit', busy(btn, async () => {
+    err.hidden = true;
+    if (!box.control.checked) {
+      err.textContent = 'Tick the box to confirm that you want to start now.';
+      err.hidden = false; box.control.focus(); return;
+    }
+    try {
+      await api.start(version);
+      await loadAll(true);
+      flash('Thanks. You can now add your properties. We have emailed you a copy of what you agreed to.');
+      onDone();
+    } catch (e) {
+      const code = e && e.body && (e.body.code || (e.body.error && e.body.error.code));
+      if (code === 'consent_version_outdated') { await loadAll(true).catch(() => {}); onDone(); return; }
+      err.textContent = friendlyError(e); err.hidden = false;
+    }
+  }, 'Starting…'));
+  return h('section', { class: 'card start', id: 'start-now', 'aria-labelledby': 'start-h' },
+    h('h2', { id: 'start-h' }, 'Start using RegisterReady'),
+    h('p', {}, 'You have 14 days from your order to cancel for a full refund. If you want to start using RegisterReady during that time, please confirm below. ',
+      h('a', { href: TERMS_URL }, 'Terms, section 6'), '.'),
+    form);
+}
 
 // Banner explaining the account's access state. Pre-launch customers can still set up properties now.
 export function accessBanner() {

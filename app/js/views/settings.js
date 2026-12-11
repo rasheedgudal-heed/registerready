@@ -89,7 +89,7 @@ export function settingsView(root, { navigate }) {
     h('section', { class: 'card', 'aria-labelledby': 'out-h' }, h('h2', { id: 'out-h' }, 'Sign out'),
       h('p', {}, 'Signs you out on this device.'), outBtn),
     h('section', { class: 'card danger-zone', 'aria-labelledby': 'del-h' }, h('h2', { id: 'del-h' }, 'Delete your account'),
-      h('p', {}, 'This permanently deletes your account, your properties, your certificate details and any uploaded copies, and stops all reminders. You cannot undo this.'),
+      h('p', {}, 'This permanently deletes your account, your properties, your certificate details and any uploaded copies, and stops all reminders. You cannot undo this. Payment records (including your email address) are kept for 6 years from the order date because the law requires it.'),
       a.state === 'prelaunch' || a.state === 'active' ? h('p', {}, 'If you want a refund, email ', h('a', { href: `mailto:${CONTACT_EMAIL}` }, CONTACT_EMAIL), ' before you delete your account, so we can find your order.') : null,
       h('details', {}, h('summary', {}, 'Delete my account'), h('div', { class: 'a' }, delForm))),
   );

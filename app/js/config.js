@@ -4,7 +4,7 @@ const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '';
 // Local API only for local development (serve with `node dev-server.mjs`: the production CSP has no localhost).
 
 // API base URL. If you change it, also update connect-src in index.html's Content-Security-Policy.
-export const API_BASE = isLocal ? 'http://localhost:8787' : 'https://heedifi-api.REPLACE.workers.dev';
+export const API_BASE = isLocal ? 'http://localhost:8787' : 'https://heedifi-api.heedifi.workers.dev';
 
 // ?demo=1 runs against an in-memory mock of the API contract (js/mock.js). Nothing leaves the browser.
 const params = new URLSearchParams(location.search);

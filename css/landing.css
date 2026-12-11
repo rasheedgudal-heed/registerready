@@ -78,7 +78,9 @@ footer p{margin:.4rem 0}
  .steps li{padding:3.4rem 1rem 1rem 1rem}
  .steps li::before{top:1rem;left:1rem}
  .facts{grid-template-columns:repeat(2,1fr)}
- .prices{grid-template-columns:repeat(2,1fr)}
+ .prices{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
  .prices.three{grid-template-columns:repeat(3,1fr)}
  .wrap.wide{max-width:60rem}
 }
+.wl-error{color:#b42318;font-weight:600;margin:0}
+.wl-error:empty{display:none}

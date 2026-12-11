@@ -2,8 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API and the waitlist form may be used. updated 2026-12-11 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
+<!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RegisterReady: get your rentals ready for the new landlord register</title>
@@ -29,6 +29,8 @@
 <a class="btn btn-secondary" href="#waitlist">Join the free waitlist</a>
 </div>
 <p class="fine">Pre-order today, or join the free waitlist below. Full refund if we don't launch.</p>
+<!-- updated 2026-12-12 product -->
+<p class="fine">Free tool: <a href="/reminders/">gas safety, EICR and EPC reminder calendar</a>. Type in your certificate dates and download calendar reminders. Nothing is stored.</p>
 <div class="notice"><strong>Independent tool. Not the official register.</strong>
 RegisterReady is not the government's registration service and is not affiliated with or endorsed by GOV.UK, MHCLG or any government body. You register your properties yourself on the official service and pay the official fee there. RegisterReady is an organisational tool. It is not legal advice.</div>
 </div>
@@ -66,15 +68,21 @@ RegisterReady is not the government's registration service and is not affiliated
 <div class="price feat"><div class="label">Founding member pre-order</div>
 <div class="amt">£19 <small>for your first year</small></div>
 <ul><li>Up to 3 properties</li><li>Extra properties £9 a year each</li><li>Everything in the standard plan</li><li>Standard price applies from year two, only if you choose to continue, with a reminder before renewal</li></ul>
-<a class="btn btn-primary paylink" href="https://checkout.revolut.com/pay/172bc18a-3d9f-4648-85ab-7aac96df218d">Pre-order for £19</a></div>
+<a class="btn btn-primary paylink" data-plan="rr_founding" href="https://checkout.revolut.com/pay/172bc18a-3d9f-4648-85ab-7aac96df218d">Pre-order for £19</a></div>
+<!-- updated 2026-12-12 product -->
+<div class="price"><div class="label">Founding portfolio pre-order</div>
+<div class="amt">£49 <small>for your first year</small></div>
+<ul><li>4 to 10 properties</li><li>Everything in the standard plan</li><li>One price for 4 to 10 properties in year one, with no extra-property charges</li><li>Standard price applies from year two, only if you choose to continue, with a reminder before renewal</li></ul>
+<a class="btn btn-primary paylink" data-plan="rr_portfolio" href="mailto:info@heedifi.com?subject=RegisterReady%20founding%20portfolio%20pre-order%20(%C2%A349)">Pre-order for £49</a></div>
 <div class="price"><div class="label">Standard (after launch)</div>
 <div class="amt">£29 <small>a year</small></div>
 <ul><li>Up to 3 properties</li><li>Extra properties £9 a year each</li><li>Certificate store and expiry reminders</li><li>Registration data sheet (PDF)</li><li>Region deadline reminders</li></ul>
 <a class="btn btn-secondary" href="#waitlist">Join the waitlist</a></div>
 </div>
-<p class="fine">Prices include VAT if applicable. The official registration fee is separate and is paid to the government service.</p>
+<!-- updated 2026-12-12 product -->
+<p class="fine">Heedifi Ltd is not VAT registered; no VAT is charged. The official registration fee is separate and is paid to the government service.</p>
 <div class="terms"><strong>How the founding member pre-order works</strong>
-<ul><li>You pay £19 today on Revolut's secure checkout page.</li><li>We expect to launch by 15 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>Your founding price covers your first year. We will email you before year one ends and you choose whether to continue.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
+<ul><li>You pay today on Revolut's secure checkout page: £19 for up to 3 properties, or £49 for 4 to 10 properties.</li><li>We expect to launch by 15 January 2027. If we have not launched by then, we will refund you in full, automatically.</li><li>Changed your mind before launch? Email info@heedifi.com and we will refund you in full.</li><li>Your founding price covers your first year. We will email you before year one ends and you choose whether to continue.</li><li>This does not affect your statutory rights, including your right to cancel.</li></ul></div>
 </div></section>
 
 <section aria-labelledby="faq"><div class="wrap">
@@ -96,8 +104,11 @@ RegisterReady is not the government's registration service and is not affiliated
 <select id="wl-props" name="properties"><option value="">Choose</option><option>1</option><option>2 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
 <div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
 <label for="wl-consent">Email me about RegisterReady's launch, the founding offer and my region's registration deadline. I can unsubscribe at any time. See the <a href="privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
 <button class="btn btn-primary" type="submit">Join the waitlist</button>
 </form>
+<!-- updated 2026-12-12 product -->
+<p class="fine">We'll send you an email to confirm your address first. You're only on the list once you confirm.</p>
 </div></section>
 </main>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Content-Security-Policy: no inline scripts or styles. Only our files, the Cloudflare Web Analytics beacon, the checkout API, the waitlist API and the waitlist form may be used. updated 2026-12-12 product -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.REPLACE.workers.dev/checkout https://heedifi-api.REPLACE.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/checkout https://heedifi-api.heedifi.workers.dev/waitlist https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse https://heedifi-api.heedifi.workers.dev/e; form-action https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse; base-uri 'none'; object-src 'none'; font-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free gas, EICR and EPC reminder calendar for landlords</title>
@@ -43,6 +43,7 @@
 <p><button type="button" class="linkbtn" id="add">+ Add another property</button></p>
 <button type="button" class="btn btn-primary" id="go">Show my expiry dates</button>
 <div id="out" aria-live="polite"></div>
+<div class="share" data-tool="reminders" data-title="Free landlord certificate reminder calendar (gas, EICR, EPC)" data-who="letting agent|accountant"></div>
 <section class="optin" id="optin" aria-labelledby="optin-h" hidden>
 <h2 id="optin-h">Email me reminders too</h2>
 <p>Optional. We'll email you before your region's register deadline and when RegisterReady opens, with the founding offer. We don't keep the certificate dates above (they stay in your browser), so add the calendar file for those.</p>
@@ -92,7 +93,7 @@
 </div>
 <div>
 <p class="foot-h">RegisterReady</p>
-<ul class="foot-links"><li><a href="/">RegisterReady home</a></li><li><a href="/deadlines/">Register deadlines by region</a></li><li><a href="/reminders/">Free certificate reminder calendar</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+<ul class="foot-links"><li><a href="/">RegisterReady home</a></li><li><a href="/deadlines/">Register deadlines by region</a></li><li><a href="/reminders/">Free certificate reminder calendar</a></li><li><a href="/portfolio/">Portfolio register planner</a></li><li><a href="/#pricing">Pricing</a></li></ul>
 </div>
 <div>
 <p class="foot-h">Company</p>
@@ -106,7 +107,8 @@
 <script defer src="../js/reminders.js"></script>
 <script defer src="../js/landing.js"></script>
 <script defer src="../js/funnel.js" data-site="rr"></script>
-<!-- Cloudflare Web Analytics (cookieless, aggregate visit counts). PLACEHOLDER CF_WA_TOKEN_RR: replace with this site's token before deploy (see README.md). -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_WA_TOKEN_RR"}'></script>
+<!-- Cloudflare Web Analytics (cookieless, aggregate visit counts).. -->
+<script defer src="/js/share.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a7676d2ee5045db95fed157b9f63082"}'></script>
 </body>
 </html>

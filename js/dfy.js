@@ -98,8 +98,9 @@ return[['Address',p.address],['Postcode',p.postcode],['Landlord',p.landlord],['D
 ['EPC',p.epc&&(p.epc.rating||p.epc.expiry)?(p.epc.rating?'Rating '+p.epc.rating:'')+(p.epc.expiry?', valid until '+p.epc.expiry:'')+(p.epc.reference?' (ref '+p.epc.reference+')':''):'Missing'],
 ['Licence',p.licence&&p.licence.type?v(p.licence.type)+(p.licence.number?' '+p.licence.number:'')+(p.licence.expiry?', until '+p.licence.expiry:''):'Not given']];}
 function csvCell(s){s=String(s===null||s===undefined?'':s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
-function renderResult(r){clear();lede.textContent='Prepared on '+r.generated_on+'. Copy each property across on GOV.UK. Fix the flagged items first, or within 28 days of registering.';
-app.appendChild(el('div',{class:'sum'},[el('div',{},[el('strong',{text:String(r.summary.properties)}),'properties']),el('div',{},[el('strong',{text:String(r.summary.ready)}),'ready to submit']),el('div',{},[el('strong',{text:String(r.summary.with_gaps)}),'need attention'])]));
+function niceDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?(+m[3])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2]-1]+' '+m[1]:d;}
+function renderResult(r){clear();lede.textContent='Prepared on '+niceDate(r.generated_on)+'. Copy each property across on GOV.UK. Fix the flagged items first, or within 28 days of registering.';
+app.appendChild(el('div',{class:'sum'},[el('div',{},[el('strong',{text:String(r.summary.properties)}),r.summary.properties===1?'property':'properties']),el('div',{},[el('strong',{text:String(r.summary.ready)}),'ready to submit']),el('div',{},[el('strong',{text:String(r.summary.with_gaps)}),'need attention'])]));
 var dl=el('button',{type:'button',class:'btn btn-primary',text:'Download as spreadsheet (CSV)'});
 dl.addEventListener('click',function(){var head=['Property'].concat(rows(r.properties[0]||{}).map(function(x){return x[0];})).concat(['To fix']);
 var lines=[head.map(csvCell).join(',')];r.properties.forEach(function(p){lines.push([p.n].concat(rows(p).map(function(x){return x[1];})).concat([p.gaps.join(' | ')]).map(csvCell).join(','));});

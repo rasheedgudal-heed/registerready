@@ -1,0 +1,36 @@
+/* Done-for-you register prep: intake form and result sheet. Loads after brand.css and guide.css. */
+.dfy{margin:1rem 0 2rem}
+.dfy fieldset{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:1rem 1.1rem 1.2rem;margin:0 0 1rem}
+.dfy legend{font-weight:650;padding:0 .4rem}
+.dfy .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.7rem 1rem}
+.dfy label{display:block;font-size:.9rem;color:var(--ink-2)}
+.dfy label span{display:block;margin-bottom:.2rem}
+.dfy input,.dfy select,.dfy textarea{width:100%;font:inherit;padding:.45rem .55rem;border:1px solid var(--line-2);border-radius:6px;background:#fff;color:var(--ink)}
+.dfy .wide-f{grid-column:1/-1}
+.dfy .files{margin:.8rem 0 0;padding:.7rem .8rem;background:var(--paper-2);border-radius:6px}
+.dfy .files ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.92rem}
+.dfy .files .linkbtn{margin-left:.5rem}
+.dfy .row-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.dfy .bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.2rem 0}
+.dfy .msg{padding:.7rem .9rem;border-radius:6px;margin:.8rem 0}
+.dfy .msg.ok{background:var(--ok-soft);color:var(--ok)}
+.dfy .msg.err{background:var(--bad-soft);color:var(--bad)}
+.dfy .sum{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1.2rem}
+.dfy .sum div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.7rem 1rem;min-width:9rem}
+.dfy .sum strong{display:block;font-size:1.6rem}
+.dfy .prop-card{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:var(--r);background:var(--surface);padding:1rem 1.1rem;margin:0 0 1rem}
+.dfy .prop-card.has-gaps{border-left-color:var(--warn)}
+.dfy .prop-card h3{margin:0 0 .5rem}
+.dfy dl{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr;gap:.25rem 1rem;margin:0;font-size:.95rem}
+.dfy dt{color:var(--muted)}
+.dfy dd{margin:0}
+.dfy .gaps{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:.6rem .9rem .6rem 1.8rem;margin:.8rem 0 0}
+.dfy .ready{color:var(--ok);font-weight:600;margin:.6rem 0 0}
+@media (max-width:600px){.dfy dl{grid-template-columns:1fr}.dfy dt{margin-top:.4rem}}
+.dfy input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:-2px}
+.dfy .confirm{display:flex;align-items:flex-start;gap:.2rem}
+.dfy input[type=file]{background:transparent;border:0;padding:.3rem 0}
+/* Sales page pricing: 2x2, then 4 across on wide screens */
+@media (min-width:40rem){.prices.four.dfy-prices{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:78rem){.prices.four.dfy-prices{grid-template-columns:repeat(4,1fr)}}
+.dfy-prices .price .ticks{font-size:.93rem}

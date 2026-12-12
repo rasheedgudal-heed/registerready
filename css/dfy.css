@@ -30,3 +30,7 @@
 .dfy input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:-2px}
 .dfy .confirm{display:flex;align-items:flex-start;gap:.2rem}
 .dfy input[type=file]{background:transparent;border:0;padding:.3rem 0}
+/* Sales page pricing: 2x2, then 4 across on wide screens */
+@media (min-width:40rem){.prices.four.dfy-prices{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:78rem){.prices.four.dfy-prices{grid-template-columns:repeat(4,1fr)}}
+.dfy-prices .price .ticks{font-size:.93rem}

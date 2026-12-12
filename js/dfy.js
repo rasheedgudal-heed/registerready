@@ -84,7 +84,7 @@ save.disabled=sub.disabled=true;post('/dfy/intake',{intake:f,submit:submit}).the
 .catch(function(e){save.disabled=sub.disabled=false;alertBox(e.message);});}
 save.addEventListener('click',function(){send(false);});sub.addEventListener('click',function(){send(true);});
 app.appendChild(el('div',{class:'bar'},[add]));
-app.appendChild(el('p',{},[el('label',{for:'dfy-conf'},[conf,' I have added every property and certificate I want checked. After submitting, changes are by email only.'])]));
+app.appendChild(el('p',{},[el('label',{for:'dfy-conf',class:'confirm'},[conf,' I have added every property and certificate I want checked. After submitting, changes are by email only.'])]));
 app.appendChild(el('div',{class:'bar'},[save,sub]));app.appendChild(alertHost);}
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
 

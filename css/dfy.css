@@ -27,3 +27,6 @@
 .dfy .gaps{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:.6rem .9rem .6rem 1.8rem;margin:.8rem 0 0}
 .dfy .ready{color:var(--ok);font-weight:600;margin:.6rem 0 0}
 @media (max-width:600px){.dfy dl{grid-template-columns:1fr}.dfy dt{margin-top:.4rem}}
+.dfy input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:-2px}
+.dfy .confirm{display:flex;align-items:flex-start;gap:.2rem}
+.dfy input[type=file]{background:transparent;border:0;padding:.3rem 0}

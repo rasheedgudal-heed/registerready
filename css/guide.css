@@ -88,3 +88,15 @@ table.res{margin:1rem 0;font-size:.95rem}
 .plan-offer a:not(.btn){color:#fff}
 .plan-offer .btn-primary{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--ink);box-shadow:none;margin-top:.4rem}
 .result-empty{color:var(--bad);font-weight:600;margin-top:1rem}
+
+/* Portfolio page price list */
+.tiers{list-style:none;margin:1rem 0!important;padding:0!important;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.tiers li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.45rem}
+.tiers li.t-feat{border:2px solid var(--accent)}
+.tiers p{margin:0}
+.tiers .t-who{font-weight:650;color:var(--ink)}
+.tiers .t-amt{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.15}
+.tiers .t-amt small{font-family:var(--sans);font-size:.85rem;font-weight:500;color:var(--muted)}
+.tiers .t-links{font-size:.93rem}
+.tiers .btn{align-self:flex-start;margin-top:auto}
+.plan-offer .btn{margin:.25rem .4rem .25rem 0}

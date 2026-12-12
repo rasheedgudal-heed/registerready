@@ -59,11 +59,12 @@ body:JSON.stringify(body)})
 .then(function(d){var u=new URL(d&&d.checkout_url);if(u.protocol!=='https:')throw new Error('bad url');go(u.href);})
 .catch(function(){go(fallback);});
 }
-var links=document.querySelectorAll('a.paylink');
-Array.prototype.forEach.call(links,function(a){a.addEventListener('click',function(ev){
+// One listener on the document, so buttons added later (the portfolio planner's) work too.
+document.addEventListener('click',function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest('a.paylink'):null;if(!a)return;
 if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
-ev.preventDefault();if(a.getAttribute('aria-busy')!=='true')start(a);});});
+ev.preventDefault();if(a.getAttribute('aria-busy')!=='true')start(a);});
 // Reset buttons if the visitor comes back with the browser's Back button.
-window.addEventListener('pageshow',function(){Array.prototype.forEach.call(links,function(a){
+window.addEventListener('pageshow',function(){Array.prototype.forEach.call(document.querySelectorAll('a.paylink'),function(a){
 if(a.dataset.label){a.textContent=a.dataset.label;a.removeAttribute('aria-busy');a.removeAttribute('aria-disabled');}});});
 })();

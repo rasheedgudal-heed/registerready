@@ -2,6 +2,14 @@
 // anonymous funnel counts via js/funnel.js (tool_used / ics_downloaded with detail "portfolio").
 (function(){
 var R=[["West Midlands","2026-12-15","2027-03-14"],["East of England","2027-01-15","2027-04-14"],["East Midlands","2027-02-15","2027-05-14"],["South East","2027-03-15","2027-06-14"],["Yorkshire and the Humber","2027-04-15","2027-07-14"],["North West","2027-05-15","2027-08-14"],["North East","2027-06-15","2027-09-14"],["London","2027-07-15","2027-10-14"],["South West","2027-08-15","2027-11-14"]];
+// The planner's offer links straight to the matching plan (a.paylink: js/landing.js opens checkout).
+var RF='https://checkout.revolut.com/pay/172bc18a-3d9f-4648-85ab-7aac96df218d';
+function mail(subj){return 'mailto:info@heedifi.com?subject='+encodeURIComponent(subj);}
+function buy(n){
+if(n<=3)return '<a class="btn btn-primary paylink" data-plan="rr_founding" href="'+RF+'">Pre-order for £19</a>';
+if(n<=6){var p=19+9*(n-3);return '<a class="btn btn-primary paylink" data-plan="rr_founding_'+n+'" href="'+mail('RegisterReady founding, '+n+' properties (£'+p+')')+'">Pre-order '+n+' for £'+p+'</a>';}
+if(n<=10)return '<a class="btn btn-primary paylink" data-plan="rr_portfolio" href="'+mail('RegisterReady founding portfolio pre-order (£49)')+'">Pre-order for £49</a>';
+return '<a class="btn btn-primary" href="'+mail('RegisterReady, more than 10 properties')+'">Email us</a>';}
 var CTA='/?utm_source=site&utm_medium=direct&utm_campaign=rr-portfolio#pricing';
 var rows=document.getElementById('rows'),out=document.getElementById('out'),n=0,groups=[];
 if(!rows||!out)return;
@@ -35,7 +43,7 @@ var tier=total<=3?'£19 for your first year (up to 3 properties)':total<=6?'£19
 h+='<div class="plan-sum"><p class="plan-big">'+total+(total===1?' property':' properties')+' in '+groups.length+' region'+(groups.length>1?'s':'')+'</p>';
 h+='<p>Official fee: about <strong>£'+(65*total).toLocaleString('en-GB')+' a year</strong> at £65 each, paid to the government service, not to us.</p>';
 h+='<div class="ctas"><button type="button" class="btn btn-secondary" id="plan-ics">Download deadlines (.ics)</button></div><p class="hint">One calendar event per region deadline, with reminders 60 and 14 days before.</p></div>';
-h+='<div class="plan-offer"><p><strong>Keep every certificate and deadline for these properties in one place.</strong> '+(tier?'RegisterReady founding price for your portfolio: '+tier+'.':'For more than 10 properties, email <a href="mailto:info@heedifi.com">info@heedifi.com</a> and we will help.')+' Full refund if we don\'t launch by 15 January 2027.</p><p><a class="btn btn-primary" href="'+CTA+'">See RegisterReady founding prices</a></p></div>';
+h+='<div class="plan-offer"><p><strong>Keep every certificate and deadline for these properties in one place.</strong> '+(tier?'RegisterReady founding price for your portfolio: '+tier+'.':'For more than 10 properties, email <a href="mailto:info@heedifi.com">info@heedifi.com</a> and we will help.')+' Full refund if we don\'t launch by 15 January 2027.</p><p>'+buy(total)+' <a class="btn btn-secondary" href="#prices">All prices</a></p></div>';
 out.innerHTML=h;document.getElementById('plan-ics').addEventListener('click',ics);});
 function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
 function ics(){track('ics_downloaded');var now=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';

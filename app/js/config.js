@@ -16,7 +16,7 @@ export const PRODUCT = 'rr';
 export const MAIN_SITE = 'https://registerready.heedifi.com/';
 export const PRIVACY_URL = MAIN_SITE + 'privacy.html';
 export const TERMS_URL = MAIN_SITE + 'terms.html';
-export const PREORDER_URL = MAIN_SITE + '#pricing';
+export const PREORDER_URL = MAIN_SITE + '#prices';
 export const WAITLIST_URL = MAIN_SITE + '#waitlist';
 export const CONTACT_EMAIL = 'info@heedifi.com';
 

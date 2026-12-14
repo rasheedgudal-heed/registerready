@@ -41,3 +41,11 @@
 @media (min-width:40rem){.prices.dfy-prices{grid-template-columns:repeat(3,1fr)}}
 .prices.one.dfy-prices{grid-template-columns:1fr;max-width:40rem}
 .price.bundle{border:2px dashed var(--accent)}
+
+/* "Lost your private link?" form */
+.resend-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;max-width:34rem;margin:1rem 0}
+.resend-form label{flex:1 0 100%;font-weight:600}
+.resend-form input{flex:1 1 14rem;min-height:2.75rem;padding:.55rem .75rem;font:inherit;border:1px solid var(--line,#c9ced6);border-radius:var(--r,8px);background:#fff}
+.resend-form input:focus{outline:2px solid var(--accent,#1f3f7a);outline-offset:1px}
+.resend-form .fine{flex:1 0 100%;margin:0}
+

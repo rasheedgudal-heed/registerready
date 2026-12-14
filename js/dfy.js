@@ -15,7 +15,7 @@ function clear(){while(app.firstChild)app.removeChild(app.firstChild);}
 function post(path,body){return fetch(API+path,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({t:token},body||{}))})
 .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok){var e=new Error((d&&d.error&&d.error.message)||d.message||('Error '+r.status));e.status=r.status;throw e;}return d;});});}
 function msg(text,kind){return el('p',{class:'msg '+(kind||'ok'),role:kind==='err'?'alert':'status',text:text});}
-if(!token){lede.textContent='This page needs the private link from your order email. Open that email and use its button.';return;}
+if(!token){lede.textContent='This page needs the private link from your order email. Open that email and use its button, or get it emailed again at /done-for-you/link/.';return;}
 
 var LANDLORD=[['kind','Who is filling this in','select',[['individual','A landlord (individual)'],['company','A landlord (company)'],['agent','A letting or managing agent']]],
 ['name','Your name or company name','text'],['company_no','Companies House number (companies only)','text'],['phone','Phone (optional)','tel'],
@@ -117,6 +117,6 @@ if(j.status==='delivered'&&j.result)renderResult(j.result);
 else if(j.status==='submitted'){clear();lede.textContent='Thank you. We are checking your details and certificates now.';app.appendChild(msg('Your register sheet will arrive by email within one working day, often sooner. Need to change something? Reply to your order email.'));}
 else if(j.status==='failed'){clear();lede.textContent='Something went wrong preparing your sheet.';app.appendChild(msg('We have been alerted and will email you. You can also reply to your order email.','err'));}
 else renderForm();})
-.catch(function(e){lede.textContent=e.status===401?'This link is not valid. Use the button in your order email.':e.message;});}
+.catch(function(e){lede.textContent=e.status===401?'This link is not valid. Use the button in your order email, or get your link emailed again at /done-for-you/link/.':e.message;});}
 load();
 })();

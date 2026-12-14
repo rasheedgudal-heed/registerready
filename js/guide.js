@@ -1,7 +1,8 @@
 // Moved out of inline <script> blocks so the pages can use a strict Content-Security-Policy.
 (function(){
 var R=[["West Midlands", "2026-12-15", "2027-03-14", "15 December 2026", "14 March 2027"], ["East of England", "2027-01-15", "2027-04-14", "15 January 2027", "14 April 2027"], ["East Midlands", "2027-02-15", "2027-05-14", "15 February 2027", "14 May 2027"], ["South East", "2027-03-15", "2027-06-14", "15 March 2027", "14 June 2027"], ["Yorkshire and the Humber", "2027-04-15", "2027-07-14", "15 April 2027", "14 July 2027"], ["North West", "2027-05-15", "2027-08-14", "15 May 2027", "14 August 2027"], ["North East", "2027-06-15", "2027-09-14", "15 June 2027", "14 September 2027"], ["London", "2027-07-15", "2027-10-14", "15 July 2027", "14 October 2027"], ["South West", "2027-08-15", "2027-11-14", "15 August 2027", "14 November 2027"]];
-var sel=document.getElementById('region-pick'),out=document.getElementById('region-result');
+var sel=document.getElementById('region-pick'),out=document.getElementById('region-result'),fx=document.getElementById('region-fixed');
+if(fx){out=fx;sel={value:fx.getAttribute('data-region'),addEventListener:function(){}};}
 if(!sel||!out)return;
 function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
 function days(a,b){return Math.round((b-a)/864e5);}

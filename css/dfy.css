@@ -34,3 +34,10 @@
 @media (min-width:40rem){.prices.four.dfy-prices{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:78rem){.prices.four.dfy-prices{grid-template-columns:repeat(4,1fr)}}
 .dfy-prices .price .ticks{font-size:.93rem}
+/* 14 Dec 2026 pricing: landlord and agent rows, plus the agent bundle */
+.grid-h{font-size:1.15rem;margin:1.6rem 0 .5rem}
+.grid-sub{margin:-.2rem 0 .8rem;color:var(--muted)}
+.prices.dfy-prices{grid-template-columns:1fr}
+@media (min-width:40rem){.prices.dfy-prices{grid-template-columns:repeat(3,1fr)}}
+.prices.one.dfy-prices{grid-template-columns:1fr;max-width:40rem}
+.price.bundle{border:2px dashed var(--accent)}

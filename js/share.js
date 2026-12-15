@@ -31,11 +31,11 @@ if(src){
 var b=el('button','linkbtn','Add this table to your website');b.type='button';b.setAttribute('aria-expanded','false');
 var p=el('p','share-embed-toggle');p.appendChild(b);box.appendChild(p);
 var wrap=el('div','share-embed');wrap.hidden=true;box.appendChild(wrap);
-var ht=box.getAttribute('data-embed-height')||'560',et=box.getAttribute('data-embed-title')||title;
+var ht=box.getAttribute('data-embed-height')||'800',et=box.getAttribute('data-embed-title')||title;
 var credit=base+'?utm_source=embed&utm_medium=direct&utm_campaign='+encodeURIComponent(tool);
-var code='<iframe src="'+location.origin+src+'" title="'+et.replace(/"/g,'&quot;')+'" width="100%" height="'+ht+'" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p><a href="'+credit+'">'+et.replace(/</g,'&lt;')+'</a></p>';
-var lab=el('label','', 'Paste this into your site. It stays up to date, and it is free to use with the credit link kept in.');
-var ta=el('textarea','share-code');ta.readOnly=true;ta.rows=4;ta.value=code;ta.id='embed-'+tool;lab.htmlFor=ta.id;
+var code='<iframe src="'+location.origin+src+'" title="'+et.replace(/"/g,'&quot;')+'" width="100%" height="'+ht+'" style="border:0;max-width:760px" loading="lazy"></iframe>\n<script src="'+location.origin+'/js/embed-resize.js" async></script>\n<p><a href="'+credit+'">'+et.replace(/</g,'&lt;')+'</a></p>';
+var lab=el('label','', 'Paste this into your site. It stays up to date, and it is free to use with the credit link kept in. The script line fits the box to the table; if your site removes scripts, the table still shows at a fixed height.');
+var ta=el('textarea','share-code');ta.readOnly=true;ta.rows=5;ta.value=code;ta.id='embed-'+tool;lab.htmlFor=ta.id;
 var cb=el('button','btn btn-secondary btn-sm','Copy embed code');cb.type='button';
 var st2=el('span','share-status');st2.setAttribute('role','status');
 wrap.appendChild(lab);wrap.appendChild(ta);wrap.appendChild(cb);wrap.appendChild(st2);

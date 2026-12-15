@@ -114,3 +114,4 @@ table.res{margin:1rem 0;font-size:.95rem}
 .embed-body{background:#fff;margin:0;padding:.8rem}
 .embed-body table{width:100%}
 .embed-credit{font-size:.85rem;margin:.6rem 0 0}
+@media (max-width:520px){.embed-body{padding:.5rem}.embed-body .tw table{min-width:0;font-size:.84rem}.embed-body th,.embed-body td{padding:.45rem .45rem;white-space:normal}.embed-body thead th{font-size:.72rem}}

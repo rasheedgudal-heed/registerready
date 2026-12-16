@@ -20,6 +20,7 @@
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/brand.css">
 <link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/checklist.css">
 <link rel="stylesheet" href="/css/v2.css">
 </head>
 <body>
@@ -35,6 +36,7 @@
 <p class="eyebrow">Free tool for landlords with several properties</p>
 <h1>Landlord register planner for portfolios</h1>
 <p class="lede">England's landlord register opens region by region. If your rentals are in more than one region, each one has its own deadline. List your properties to see every window in date order, the official fees, and a calendar file with reminders.</p>
+<p class="lead-jump">Want it on paper? <a href="#free-checklist">Get the free register checklist</a> and a reminder before your deadline.</p>
 <div class="independent" role="note">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 <p><strong>Private by design. Independent tool.</strong> Everything is worked out in your browser: nothing is stored or sent, and there's no sign-up. RegisterReady is not the official register. RegisterReady never registers properties for you; you or your landlord submit on GOV.UK.</p>
@@ -72,6 +74,27 @@
 </ul>
 <p class="fine">Dates come from <a href="https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords" rel="noopener">GOV.UK</a> and Propertymark, checked 11 December 2026. This is not legal advice. Check GOV.UK for current rules.</p>
 </div></section>
+<section class="lead" aria-labelledby="lead-h" id="free-checklist"><div class="wrap">
+<div class="lead-box">
+<h2 id="lead-h">Not ready yet? Get the free register checklist</h2>
+<p>Get our printable checklist of everything the register asks for, with a property-by-property worksheet for certificate dates. We'll also email you 30 days and 7 days before your region's deadline.</p>
+<form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
+<input type="hidden" name="product" value="rr">
+<input type="hidden" name="offer" value="rr-checklist">
+<input type="hidden" name="source" id="wl-source" value="direct">
+<div class="row2">
+<div><label for="lead-email">Email address</label>
+<input type="email" id="lead-email" name="email" autocomplete="email" required></div>
+<div><label for="lead-region">Where are your rentals?</label>
+<select id="lead-region" name="region" required><option value="">Choose a region</option><option>West Midlands</option><option>East of England</option><option>East Midlands</option><option>South East</option><option>Yorkshire and the Humber</option><option>North West</option><option>North East</option><option>London</option><option>South West</option><option>More than one region</option></select></div>
+</div>
+<div class="consent"><input type="checkbox" id="lead-consent" name="consent" value="yes" required>
+<label for="lead-consent">Email me the checklist, my region's deadline reminders and occasional RegisterReady news. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
+<p class="wl-error" role="alert"></p>
+<button class="btn btn-primary btn-block" type="submit">Email me the free checklist</button>
+</form>
+<p class="fine center">We'll send one email to confirm your address, then the checklist. No payment, no obligation. Not legal advice.</p>
+</div></div></section>
 </main>
 <footer><div class="wrap wide">
 <div class="foot-grid">

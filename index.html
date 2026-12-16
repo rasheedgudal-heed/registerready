@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/guide.css">
 <link rel="stylesheet" href="/css/doc.css">
 <link rel="stylesheet" href="/css/dfy.css">
+<link rel="stylesheet" href="/css/checklist.css">
 <link rel="stylesheet" href="/css/v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://heedifi.com/#org","name":"Heedifi Ltd","url":"https://heedifi.com/","email":"info@heedifi.com","logo":"https://registerready.heedifi.com/img/mark.svg","identifier":"Companies House 17588604"},{"@type":"WebSite","@id":"https://registerready.heedifi.com/#site","name":"RegisterReady","url":"https://registerready.heedifi.com/","publisher":{"@id":"https://heedifi.com/#org"},"inLanguage":"en-GB"},{"@type":"Service","name":"Landlord register prep, done for you","serviceType":"Landlord register preparation","description":"Send your property list and certificates; get a ready-to-copy register sheet per property with gaps flagged, within one working day. You or your landlord submit on GOV.UK.","provider":{"@id":"https://heedifi.com/#org"},"areaServed":{"@type":"Country","name":"England"},"audience":{"@type":"Audience","audienceType":"Landlords and letting agents"},"url":"https://registerready.heedifi.com/","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"69","highPrice":"995","offerCount":"7"}}]}</script>
 </head>
@@ -46,6 +47,7 @@
 <p class="lede">Not registering can mean a penalty of up to £7,000 (<a href="https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords" rel="noopener">GOV.UK</a>). Send us your property list and certificates. We check every gas safety certificate, electrical report (EICR), EPC and licence, flag anything expired or missing, and send back a registration sheet for each property. You, your landlord or your agent then submit each property on GOV.UK.</p>
 <p class="why-free"><strong>Why not do it yourself?</strong> You can, and you still submit it yourself. The slow part is pulling every certificate's dates and details together for each property, and spotting the ones that have lapsed. That's the part we do, for a fixed price.</p>
 <div class="ctas"><a class="btn btn-primary btn-lg" href="#prices">See prices from £69 <span class="arrow" aria-hidden="true">&rarr;</span></a> <a class="btn btn-secondary btn-lg" href="#how">How it works</a></div>
+<p class="lead-jump">Not ready to book? <a href="#free-checklist">Get the free register checklist</a> and a reminder before your deadline.</p>
 <p class="promise"><strong>On time or your money back:</strong> your sheet within one working day of sending your details, or we refund you in full automatically and you still get the sheet. One payment, nothing renews, and a full refund on request within 14 days.</p>
 <ul class="trust-row" aria-label="Why you can trust RegisterReady">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>On time or refunded automatically</li>
@@ -154,31 +156,27 @@
 <p>No. It's a data preparation and checking service. Check GOV.UK for the current rules.</p>
 </div></section>
 <!-- WAITLIST -->
-<section aria-labelledby="waitlist-h" id="waitlist"><div class="wrap">
-<div class="section-head center">
-<p class="kicker">Free waitlist</p>
-<h2 id="waitlist-h">Not ready yet? Get a reminder for your region</h2>
-<p>We'll email you before your region's registration window closes. No payment, no obligation.</p>
-</div>
+<section class="lead" aria-labelledby="lead-h" id="free-checklist"><div class="wrap">
+<div class="lead-box">
+<h2 id="lead-h">Not ready to book? Get the free register checklist</h2>
+<p>Get our printable checklist of everything the register asks for, with a property-by-property worksheet for certificate dates. We'll also email you 30 days and 7 days before your region's deadline.</p>
 <form class="wl" action="https://docs.google.com/forms/d/e/1FAIpQLSenGPajb9-ZrPDbjZSmyLksljFr09evvUMoJB-I0khG0SiQFA/formResponse" method="post">
-<input type="hidden" name="product" value="register-ready">
+<input type="hidden" name="product" value="rr">
+<input type="hidden" name="offer" value="rr-checklist">
 <input type="hidden" name="source" id="wl-source" value="direct">
-<div><label for="wl-email">Email address</label>
-<input type="email" id="wl-email" name="email" autocomplete="email" required></div>
 <div class="row2">
-<div><label for="wl-region">Where are your rentals? <span class="opt">(optional)</span></label>
-<select id="wl-region" name="region"><option value="">Choose a region</option><option>West Midlands</option><option>East Midlands</option><option>North East</option><option>North West</option><option>Yorkshire and the Humber</option><option>East of England</option><option>London</option><option>South East</option><option>South West</option><option>More than one region</option></select></div>
-<div><label for="wl-props">How many do you let? <span class="opt">(optional)</span></label>
-<select id="wl-props" name="properties"><option value="">Choose</option><option>1</option><option>2 to 3</option><option>4 to 10</option><option>More than 10</option></select></div>
+<div><label for="lead-email">Email address</label>
+<input type="email" id="lead-email" name="email" autocomplete="email" required></div>
+<div><label for="lead-region">Where are your rentals?</label>
+<select id="lead-region" name="region" required><option value="">Choose a region</option><option>West Midlands</option><option>East of England</option><option>East Midlands</option><option>South East</option><option>Yorkshire and the Humber</option><option>North West</option><option>North East</option><option>London</option><option>South West</option><option>More than one region</option></select></div>
 </div>
-<div class="consent"><input type="checkbox" id="wl-consent" name="consent" value="yes" required>
-<label for="wl-consent">Email me my region's registration deadline reminder and RegisterReady news. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
+<div class="consent"><input type="checkbox" id="lead-consent" name="consent" value="yes" required>
+<label for="lead-consent">Email me the checklist, my region's deadline reminders and occasional RegisterReady news. I can unsubscribe at any time. See the <a href="/privacy.html">privacy notice</a>.</label></div>
 <p class="wl-error" role="alert"></p>
-<button class="btn btn-primary btn-block" type="submit">Join the waitlist</button>
+<button class="btn btn-primary btn-block" type="submit">Email me the free checklist</button>
 </form>
-<!-- updated 2026-12-12 product -->
-<p class="fine center">We'll send you an email to confirm your address first. You're only on the list once you confirm.</p>
-</div></section>
+<p class="fine center">We'll send one email to confirm your address, then the checklist. No payment, no obligation. Not legal advice.</p>
+</div></div></section>
 
 <section class="final" aria-labelledby="final-h"><div class="wrap wide final-inner">
 <div>

@@ -20,7 +20,7 @@ if(!token){lede.textContent='This page needs the private link from your order em
 var LANDLORD=[['kind','Who is filling this in','select',[['individual','A landlord (individual)'],['company','A landlord (company)'],['agent','A letting or managing agent']]],
 ['name','Your name or company name','text'],['company_no','Companies House number (companies only)','text'],['phone','Phone (optional)','tel'],
 ['correspondence_address','Correspondence address in England or Wales','text',null,true]];
-var PROP=[['address','Address (first line and town)','text',null,true],['postcode','Postcode','text'],['landlord_name','Landlord name (agents: one per property)','text'],
+var PROP=[['address','Address (first line and town)','text',null,true],['postcode','Postcode','text'],['landlord_name','Landlord name (agents: one per property)','text'],['landlord_email','Landlord email (Register Chase sends their sheet here)','email'],
 ['dwelling_type','Type','select',[['','Choose'],['house','House'],['flat','Flat'],['hmo','HMO (shared house)'],['room','Room'],['other','Other']]],
 ['let_status','Rental status','select',[['','Choose'],['let','Let now'],['to_let','Available to let'],['vacant','Vacant']]],
 ['bedrooms','Bedrooms','number'],['occupants','People living there','number'],['households','Households','number'],['rent_pcm','Rent per month (£)','text'],
@@ -36,11 +36,12 @@ else{input=el('input',{type:def[2],name:name});if(def[2]==='number'){input.min='
 input.addEventListener('change',onch);
 return el('label',{class:def[4]?'wide-f':''},[el('span',{text:def[1]}),input]);}
 
-var state={intake:null,files:[],max:1};
+var state={intake:null,files:[],max:1,chase:false};
 function readForm(){var land={},props=[];
 Array.prototype.forEach.call(app.querySelectorAll('[data-landlord] [name]'),function(i){land[i.name]=i.value;});
 Array.prototype.forEach.call(app.querySelectorAll('[data-prop]'),function(fs){var p={};Array.prototype.forEach.call(fs.querySelectorAll('[name]'),function(i){p[i.name]=i.value;});props.push(p);});
-return{landlord:land,properties:props};}
+var ag=app.querySelector('[name=agency_name]'),ok=app.querySelector('#dfy-chase-ok');
+var out={landlord:land,properties:props};if(state.chase){out.agency_name=ag?ag.value:'';out.chase_ok=!!(ok&&ok.checked);}return out;}
 var dirty=false;function touch(){dirty=true;}
 
 function shrink(file){// Large phone photos: re-encode at a sensible size before upload.
@@ -56,7 +57,7 @@ return fetch(API+'/dfy/files?p='+i,{method:'POST',credentials:'omit',headers:{'A
 function propBlock(i,p){var fs=el('fieldset',{'data-prop':String(i)});
 var rm=el('button',{type:'button',class:'linkbtn',text:'Remove property'});rm.addEventListener('click',function(){var f=readForm();f.properties.splice(i,1);state.intake=f;dirty=true;renderForm();});
 fs.appendChild(el('legend',{},['Property '+(i+1)]));
-var g=el('div',{class:'grid'});PROP.forEach(function(d){g.appendChild(field(d,p[d[0]],touch));});fs.appendChild(g);
+var g=el('div',{class:'grid'});PROP.forEach(function(d){if(d[0]==='landlord_email'&&!state.chase)return;g.appendChild(field(d,p[d[0]],touch));});fs.appendChild(g);
 var mine=state.files.filter(function(f){return f.property_index===i;});
 var list=el('ul');mine.forEach(function(f){var del=el('button',{type:'button',class:'linkbtn',text:'Remove'});
 del.addEventListener('click',function(){post('/dfy/files/delete',{id:f.id}).then(function(){state.files=state.files.filter(function(x){return x.id!==f.id;});state.intake=readForm();renderForm();}).catch(function(e){alertBox(e.message);});});
@@ -73,6 +74,12 @@ var alertHost=null;function alertBox(t,kind){if(alertHost){alertHost.textContent
 function renderForm(){clear();var intake=state.intake||{landlord:{},properties:[{}]};if(!intake.properties.length)intake.properties=[{}];
 lede.textContent='List each property (up to '+state.max+' on your plan) and add its certificates. Save as you go. When everything is in, press Submit.';
 var land=el('fieldset',{'data-landlord':'1'},[el('legend',{text:'About you'})]);var g=el('div',{class:'grid'});LANDLORD.forEach(function(d){g.appendChild(field(d,(intake.landlord||{})[d[0]],touch));});land.appendChild(g);app.appendChild(land);
+if(state.chase){var cf=el('fieldset',{},[el('legend',{text:'Register Chase'})]);
+cf.appendChild(el('p',{class:'hint',text:'Add each landlord\'s email on their properties. Once your sheets are ready, we email each landlord their own sheet from RegisterReady, naming your agency, and remind them every 7 days (up to 6 times) until they confirm they\'ve registered. You see who has on your results page.'}));
+var cg=el('div',{class:'grid'});cg.appendChild(field(['agency_name','Agency name, as landlords know it','text'],intake.agency_name,touch));cf.appendChild(cg);
+var ck=el('input',{type:'checkbox',id:'dfy-chase-ok'});if(intake.chase_ok)ck.checked=true;ck.addEventListener('change',touch);
+cf.appendChild(el('p',{},[el('label',{for:'dfy-chase-ok',class:'confirm'},[ck,' We manage these properties for these landlords, and they expect to hear from us about them. Email them their sheets and reminders on our behalf.'])]));
+app.appendChild(cf);}
 intake.properties.forEach(function(p,i){app.appendChild(propBlock(i,p));});
 var add=el('button',{type:'button',class:'btn btn-secondary',text:'+ Add a property'});add.disabled=intake.properties.length>=state.max;
 add.addEventListener('click',function(){var f=readForm();f.properties.push({});state.intake=f;renderForm();});
@@ -111,9 +118,24 @@ var card=el('section',{class:'prop-card'+(p.ready?'':' has-gaps')},[el('h3',{tex
 if(p.gaps.length){var ul=el('ul',{class:'gaps'});p.gaps.forEach(function(g){ul.appendChild(el('li',{text:g}));});card.appendChild(ul);}else card.appendChild(el('p',{class:'ready',text:'Ready to submit.'}));
 app.appendChild(card);});}
 
-function load(){post('/dfy/job').then(function(j){state.max=j.max_properties;state.files=j.files||[];state.intake=j.intake;
+var CST={registered:'Registered',not_yet:'Not registered yet',stopped:'Asked us to stop',no_reply:'No reply after 7 emails'};
+function renderChase(list,r){var sec=el('section',{class:'prop-card chase'},[el('h2',{text:'Register Chase: who has registered'})]);
+if(!list.length){sec.appendChild(el('p',{text:'No landlords are being chased: no landlord emails were given, or the Register Chase box wasn\'t ticked. Reply to your order email and we\'ll start it.'}));app.insertBefore(sec,app.children[1]||null);return;}
+var done=list.filter(function(x){return x.status==='registered';}).length;
+sec.appendChild(el('p',{text:done+' of '+list.length+' landlords say they\'ve registered. Reminders go every 7 days, up to 6, until each one confirms.'}));
+var tb=el('tbody');list.forEach(function(x){var props=x.props.map(function(i){var p=r.properties[i];return p?(p.address||('Property '+(i+1))):'';}).join('; ');
+var exp=x.props.some(function(i){var p=r.properties[i];return p&&p.gaps.some(function(g){return /expired on|below the legal minimum|unsatisfactory/i.test(g);});});
+tb.appendChild(el('tr',{},[el('td',{text:x.name||x.email}),el('td',{text:props}),el('td',{text:(CST[x.status]||x.status)+(x.reference?' (ref '+x.reference+')':'')}),el('td',{text:exp?'Yes':'No'}),el('td',{text:String(x.emails_sent)})]));});
+var tbl=el('table',{class:'chase-t'},[el('thead',{},[el('tr',{},['Landlord','Properties','Status','Certificate expired or failing','Emails sent'].map(function(h){return el('th',{scope:'col',text:h});}))]),tb]);
+sec.appendChild(el('div',{class:'tw',tabindex:'0',role:'region','aria-label':'Register Chase status'},[tbl]));
+var dl=el('button',{type:'button',class:'btn btn-secondary',text:'Download status (CSV)'});
+dl.addEventListener('click',function(){var lines=[['Landlord','Email','Properties','Status','Reference','Emails sent'].map(csvCell).join(',')];
+list.forEach(function(x){lines.push([x.name||'',x.email,x.props.map(function(i){var p=r.properties[i];return p?p.address:'';}).join('; '),CST[x.status]||x.status,x.reference||'',x.emails_sent].map(csvCell).join(','));});
+var b=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'}),a=el('a',{href:URL.createObjectURL(b),download:'register-chase-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.appendChild(a);a.click();a.remove();});
+sec.appendChild(el('div',{class:'bar'},[dl]));app.insertBefore(sec,app.children[1]||null);}
+function load(){post('/dfy/job').then(function(j){state.max=j.max_properties;state.chase=!!j.chase;state.files=j.files||[];state.intake=j.intake;
 document.getElementById('dfy-title').textContent=j.status==='delivered'?'Your register sheet':'Your properties and certificates';
-if(j.status==='delivered'&&j.result)renderResult(j.result);
+if(j.status==='delivered'&&j.result){renderResult(j.result);if(j.chase)renderChase(j.chase_list||[],j.result);}
 else if(j.status==='submitted'){clear();lede.textContent='Thank you. We are checking your details and certificates now.';app.appendChild(msg('Your register sheet will arrive by email within one working day, often sooner. Need to change something? Reply to your order email.'));}
 else if(j.status==='failed'){clear();lede.textContent='Something went wrong preparing your sheet.';app.appendChild(msg('We have been alerted and will email you. You can also reply to your order email.','err'));}
 else renderForm();})

@@ -52,7 +52,7 @@ a.textContent='Try again';a.removeAttribute('aria-busy');a.removeAttribute('aria
 var n=a.nextElementSibling;if(!n||!n.classList||!n.classList.contains('pay-err')){n=document.createElement('p');n.className='pay-err fine';n.setAttribute('role','status');a.parentNode.insertBefore(n,a.nextSibling);}
 n.textContent='';n.appendChild(document.createTextNode(msg+' Or email '));var m=document.createElement('a');m.href=fallback;m.textContent='info@heedifi.com';n.appendChild(m);n.appendChild(document.createTextNode(' and we’ll send you a payment link.'));
 }
-function start(a){
+function start(a,email){
 var fallback=a.href,label=a.textContent,done=false,ctl=new AbortController(),q=new URLSearchParams(location.search);
 function go(u){if(done)return;done=true;clearTimeout(t);location.href=u;}
 function bad(msg){if(done)return;done=true;clearTimeout(t);fail(a,fallback,msg);}
@@ -60,6 +60,7 @@ var t=setTimeout(function(){ctl.abort();bad('Checkout is taking longer than usua
 a.setAttribute('aria-busy','true');a.setAttribute('aria-disabled','true');a.dataset.label=label;a.textContent='Opening secure checkout…';
 var body={product:PRODUCT,utm_source:utm(q,'utm_source'),utm_medium:utm(q,'utm_medium'),utm_campaign:utm(q,'utm_campaign')};
 if(a.dataset.plan){body.plan=a.dataset.plan;}
+if(email){body.email=email;}
 fetch(API_BASE+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:ctl.signal,
 body:JSON.stringify(body)})
 .then(function(r){if(r.status===429)throw new Error('busy');if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
@@ -70,7 +71,28 @@ body:JSON.stringify(body)})
 document.addEventListener('click',function(ev){
 var a=ev.target&&ev.target.closest?ev.target.closest('a.paylink'):null;if(!a)return;
 if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
-ev.preventDefault();if(a.getAttribute('aria-busy')!=='true')start(a);});
+ev.preventDefault();if(a.getAttribute('aria-busy')==='true')return;
+if(a.dataset.plan&&!a.dataset.noEmailStep){askEmail(a);return;}
+start(a);});
+/* Step before Revolut (18 Dec 2026): an optional email, so the order email can reach the buyer and,
+   if the payment isn't finished, one reminder with a way back. It pre-fills Revolut's page. */
+function askEmail(a){
+var box=a.parentNode.querySelector('.pay-step');if(box){var i0=box.querySelector('input');if(i0)i0.focus();return;}
+box=document.createElement('form');box.className='pay-step';box.noValidate=true;
+var id='pe-'+a.dataset.plan;
+var lab=document.createElement('label');lab.htmlFor=id;lab.textContent='Your email, for your order and intake link';
+var inp=document.createElement('input');inp.type='email';inp.id=id;inp.autocomplete='email';inp.inputMode='email';inp.placeholder='you@example.com';
+var go=document.createElement('button');go.type='submit';go.className='btn btn-primary btn-block';go.textContent='Continue to secure payment';
+var note=document.createElement('p');note.className='fine';note.textContent='Pay by card or Revolut Pay on Revolut\u2019s secure page. We only email you about this order.';
+var err=document.createElement('p');err.className='fine pay-err';err.setAttribute('role','status');
+box.appendChild(lab);box.appendChild(inp);box.appendChild(go);box.appendChild(note);box.appendChild(err);
+a.parentNode.insertBefore(box,a.nextSibling);a.hidden=true;inp.focus();
+box.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();
+if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Check your email address, or leave it blank.';inp.focus();return;}
+err.textContent='';a.hidden=false;box.remove();
+try{if(window.heedifiTrack)window.heedifiTrack('checkout_email',v?'given':'blank',true);}catch(x){}
+start(a,v||null);});
+}
 // Reset buttons if the visitor comes back with the browser's Back button.
 window.addEventListener('pageshow',function(){Array.prototype.forEach.call(document.querySelectorAll('a.paylink'),function(a){
 if(a.dataset.label){a.textContent=a.dataset.label;a.removeAttribute('aria-busy');a.removeAttribute('aria-disabled');}});});

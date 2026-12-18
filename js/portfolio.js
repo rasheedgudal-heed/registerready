@@ -4,8 +4,8 @@
 var R=[["West Midlands","2026-12-15","2027-03-14"],["East of England","2027-01-15","2027-04-14"],["East Midlands","2027-02-15","2027-05-14"],["South East","2027-03-15","2027-06-14"],["Yorkshire and the Humber","2027-04-15","2027-07-14"],["North West","2027-05-15","2027-08-14"],["North East","2027-06-15","2027-09-14"],["London","2027-07-15","2027-10-14"],["South West","2027-08-15","2027-11-14"]];
 // The planner's offer links straight to the matching done-for-you plan (a.paylink: js/landing.js opens checkout).
 function mail(subj){return 'mailto:info@heedifi.com?subject='+encodeURIComponent(subj);}
-var T=[[5,'rr_dfy_5',149,'Register prep, up to 5 properties'],[10,'rr_dfy_10',279,'Register prep, up to 10 properties'],[25,'rr_dfy_agent_25',495,'Register prep for agents, up to 25 properties'],[75,'rr_dfy_agent_75',995,'Register prep for agents, up to 75 properties']];
-function buy(n){for(var i=0;i<T.length;i++){var t=T[i];if(n<=t[0])return '<a class="btn btn-primary paylink" data-plan="'+t[1]+'" href="'+mail(t[3]+' (£'+t[2]+')')+'">Have it done for you: £'+t[2]+'</a>';}
+var T=[[10,'rr_dfy_agent_10',195,'Register Chase, pilot, up to 10 properties'],[25,'rr_dfy_agent_25',495,'Register Chase, up to 25 properties'],[75,'rr_dfy_agent_75',995,'Register Chase, up to 75 properties']];
+function buy(n){for(var i=0;i<T.length;i++){var t=T[i];if(n<=t[0])return '<a class="btn btn-primary paylink" data-plan="'+t[1]+'" href="'+mail(t[3]+' (£'+t[2]+')')+'">Register Chase: £'+t[2]+'</a>';}
 return '<a class="btn btn-primary" href="'+mail('Register prep, more than 75 properties')+'">Email us</a>';}
 var CTA='/?utm_source=site&utm_medium=direct&utm_campaign=rr-portfolio#prices';
 var rows=document.getElementById('rows'),out=document.getElementById('out'),n=0,groups=[];
@@ -36,11 +36,11 @@ else if(t<=e){var left=Math.round((e-t)/864e5)+1;st='<span class="st '+(left<=60
 else st='<span class="st st-closed">Closed</span>';
 h+='<tr><th scope="row">'+r[0]+'</th><td>'+fmt(s)+' to '+fmt(e)+'</td><td><b>'+cnt+'</b>: '+x[1].map(function(q){return esc(q[0])+(q[1]>1?' ('+q[1]+')':'');}).join(', ')+'</td><td>'+st+'</td></tr>';});
 h+='</tbody></table></div>';
-var tier=total<=5?'£149 for up to 5 properties':total<=10?'£279 for up to 10 properties':total<=25?'£495 for up to 25 properties (letting agents)':total<=75?'£995 for up to 75 properties (letting agents)':null;
+var tier=total<=10?'£195 for up to 10 properties':total<=25?'£495 for up to 25 properties':total<=75?'£995 for up to 75 properties':null;
 h+='<div class="plan-sum"><p class="plan-big">'+total+(total===1?' property':' properties')+' in '+groups.length+' region'+(groups.length>1?'s':'')+'</p>';
 h+='<p>Official fee: about <strong>£'+(65*total).toLocaleString('en-GB')+' a year</strong> at £65 each, paid to the government service, not to us.</p>';
 h+='<div class="ctas"><button type="button" class="btn btn-secondary" id="plan-ics">Download deadlines (.ics)</button></div><p class="hint">One calendar event per region deadline, with reminders 60 and 14 days before.</p></div>';
-h+='<div class="plan-offer"><p><strong>Want these ready to register without the paperwork?</strong> We read every certificate and send a register sheet for each property within one working day. '+(tier?'Register prep, done for you: '+tier+', one payment.':'For more than 75 properties, email <a href="mailto:info@heedifi.com">info@heedifi.com</a> and we will help.')+' Full refund if you ask within 14 days.</p><p>'+buy(total)+' <a class="btn btn-secondary" href="#prices">All prices</a></p></div>';
+h+='<div class="plan-offer"><p><strong>Letting agent with these on your books?</strong> Register Chase sends each landlord a pre-filled register sheet within one working day and reminds them weekly until they confirm they\'ve registered. '+(tier?'Register Chase: '+tier+', one payment.':'For more than 75 properties, email <a href="mailto:info@heedifi.com">info@heedifi.com</a> and we will help.')+' Full refund if you ask within 14 days.</p><p>'+buy(total)+' <a class="btn btn-secondary" href="#prices">All prices</a></p></div>';
 out.innerHTML=h;document.getElementById('plan-ics').addEventListener('click',ics);});
 function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
 function ics(){track('ics_downloaded');var now=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';

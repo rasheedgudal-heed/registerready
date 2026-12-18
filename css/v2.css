@@ -99,3 +99,8 @@ section.alt{background:var(--paper-2)}
 section.tint{background:var(--paper-2);border-top-color:var(--line)}
 .why-free{font-size:.95rem;color:var(--ink-2);border-left:3px solid var(--accent);padding:.1rem 0 .1rem .8rem;margin:0 0 1.3rem;max-width:36rem}
 .why-free strong{color:var(--ink)}
+/* Email step before Revolut checkout (js/landing.js askEmail) */
+.pay-step{margin:.6rem 0 0;text-align:left}
+.pay-step label{display:block;font-weight:600;font-size:.95rem;margin:0 0 .3rem}
+.pay-step input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.6rem .7rem;border:1px solid #b9c2cf;border-radius:8px;margin:0 0 .6rem}
+.pay-step .fine{margin:.4rem 0 0}

@@ -49,3 +49,10 @@
 .resend-form input:focus{outline:2px solid var(--accent,#1f3f7a);outline-offset:1px}
 .resend-form .fine{flex:1 0 100%;margin:0}
 
+/* Register Chase */
+.chase-t{width:100%;border-collapse:collapse;font-size:.95rem}
+.chase-t th,.chase-t td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.chase .tw{overflow-x:auto}
+.chase-act label{display:block;margin:.5rem 0}
+.chase-act label span{display:block;font-weight:600;margin-bottom:.25rem}
+.chase-act input[type=text]{width:100%;max-width:22rem;padding:.5rem;border:1px solid #9ca3af;border-radius:6px}

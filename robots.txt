@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+Disallow: /chase/
 
 Sitemap: https://registerready.heedifi.com/sitemap.xml
